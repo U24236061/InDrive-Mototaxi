@@ -1,0 +1,113 @@
+:root {
+    --azul-oscuro: #0A2540;
+    --azul-principal: #0D47A1;
+    --azul-brillante: #1976D2;
+    --amarillo-principal: #FFC107;
+    --amarillo-hover: #FFB300;
+    --blanco: #FFFFFF;
+    --gris-fondo: #F0F4F8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { background-color: var(--gris-fondo); color: var(--azul-oscuro); }
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-principal));
+    color: var(--blanco);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--amarillo-principal);
+}
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--amarillo-principal); }
+
+/* Botones */
+.btn-amarillo {
+    background-color: var(--amarillo-principal);
+    color: var(--azul-oscuro);
+    border: none;
+    padding: 10px 18px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-amarillo:hover { background-color: var(--amarillo-hover); transform: translateY(-1px); }
+
+.btn-azul {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-rojo { background-color: #D32F2F; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+
+/* Layout App con Mapa */
+.app-container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    height: calc(100vh - 68px);
+}
+.sidebar {
+    background: var(--blanco);
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+    z-index: 10;
+}
+#map { width: 100%; height: 100%; }
+
+/* Tarjetas */
+.card {
+    background: #F8FAFC;
+    border-left: 5px solid var(--amarillo-principal);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(13, 71, 161, 0.1);
+}
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 12px;
+    border: 2px solid #CBD5E1;
+    border-radius: 8px;
+}
+input:focus { border-color: var(--azul-principal); outline: none; }
+
+/* Login Box */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-principal) 100%);
+}
+.login-card {
+    background: var(--blanco);
+    padding: 2.5rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 430px;
+    border-top: 8px solid var(--amarillo-principal);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* Tabla Admin */
+table { width: 100%; border-collapse: collapse; background: white; margin-top: 1rem; border-radius: 8px; overflow: hidden; }
+th { background: var(--azul-principal); color: white; padding: 12px; text-align: left; }
+td { padding: 12px; border-bottom: 1px solid #E2E8F0; }
+.badge-pendiente { background: var(--amarillo-principal); padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
+.badge-activo { background: #2E7D32; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+.badge-suspendido { background: #C62828; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+
+@media (max-width: 768px) {
+    .app-container { grid-template-columns: 1fr; grid-template-rows: 45% 55%; }
+}

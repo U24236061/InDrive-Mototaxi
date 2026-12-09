@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>iDriver Mototaxi - Administrador</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">🛡️ iDriver <span>Panel Administrador</span></div>
+    <button class="btn-amarillo" onclick="cerrarSesion()">Salir</button>
+</nav>
+
+<div style="padding:2rem;">
+    <h2 style="color:#0D47A1;">Control de Conductores y Usuarios (MySQL)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Teléfono</th>
+                <th>Placa / Licencia</th>
+                <th>Calificación</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaUsuarios"></tbody>
+    </table>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>iDriver Mototaxi - Acceso</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1 class="logo" style="color:#0A2540; text-align:center; margin-bottom:1rem;">
+            🛵 iDriver <span>Mototaxi</span>
+        </h1>
+
+        <div style="display:flex; gap:10px; margin-bottom:1rem;">
+            <button class="btn-azul" style="flex:1" onclick="mostrarTab('login')">Iniciar Sesión</button>
+            <button class="btn-amarillo" style="flex:1" onclick="mostrarTab('registro')">Registrarse</button>
+        </div>
+
+        <!-- FORMULARIO LOGIN -->
+        <form id="formLogin">
+            <label>Correo Electrónico</label>
+            <input type="email" id="loginEmail" placeholder="ejemplo@correo.com" required>
+            <label>Contraseña</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+            <button type="submit" class="btn-amarillo" style="width:100%; font-size:1rem;">Entrar</button>
+        </form>
+
+        <!-- FORMULARIO REGISTRO -->
+        <form id="formRegistro" style="display:none;">
+            <label>Tipo de Cuenta</label>
+            <select id="regRol" onchange="toggleCamposConductor()">
+                <option value="cliente">Pasajero (Cliente)</option>
+                <option value="conductor">Conductor de Mototaxi</option>
+            </select>
+            <input type="text" id="regNombre" placeholder="Nombre completo" required>
+            <input type="email" id="regEmail" placeholder="Correo electrónico" required>
+            <input type="tel" id="regTelefono" placeholder="Celular / WhatsApp" required>
+            <input type="password" id="regPass" placeholder="Contraseña" required>
+
+            <div id="camposConductor" style="display:none; background:#FFF8E1; padding:10px; border-radius:8px; margin-bottom:10px;">
+                <strong style="color:#0D47A1;">Requisitos de Mototaxi:</strong>
+                <input type="text" id="regPlaca" placeholder="Número de Placa (Ej: 1234-AB)">
+                <input type="text" id="regLicencia" placeholder="N° Licencia de Conducir B-IIc">
+                <input type="text" id="regModelo" placeholder="Marca / Modelo (Ej: Bajaj Torito)">
+            </div>
+
+            <button type="submit" class="btn-azul" style="width:100%;">Crear Cuenta</button>
+        </form>
+    </div>
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

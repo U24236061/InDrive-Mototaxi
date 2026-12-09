@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>iDriver Mototaxi - Pasajero</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">🛵 iDriver <span>Pasajero</span></div>
+    <div>
+        <span id="nombreUsuario" style="margin-right:15px;"></span>
+        <button class="btn-amarillo" onclick="cerrarSesion()">Salir</button>
+    </div>
+</nav>
+
+<div class="app-container">
+    <div class="sidebar">
+        <!-- Paso 1: Solicitar Viaje -->
+        <div id="panelSolicitud" class="card">
+            <h3>¿A dónde vas hoy?</h3>
+            <p style="font-size:0.85rem; color:#475569; margin-bottom:8px;">Haz clic en el mapa para marcar tu destino</p>
+            <input type="text" id="origenTexto" value="Mi ubicación GPS actual" readonly>
+            <input type="text" id="destinoTexto" placeholder="Ej: Plaza de Armas / Mercado Central" required>
+            <label>Tu oferta de pasaje (S/):</label>
+            <input type="number" id="precioPropuesto" step="0.50" value="5.00" required>
+            <button class="btn-amarillo" style="width:100%" onclick="solicitarMototaxi()">Pedir Mototaxi</button>
+        </div>
+
+        <!-- Paso 2: Ofertas de Conductores en Tiempo Real -->
+        <div id="panelOfertas" style="display:none;">
+            <h3 style="color:#0D47A1; margin-bottom:10px;">Ofertas de Conductores:</h3>
+            <div id="listaOfertas"></div>
+        </div>
+
+        <!-- Paso 3: Viaje en Progreso -->
+        <div id="panelProgreso" class="card" style="display:none; border-left-color:#2E7D32;">
+            <h3>🛵 Mototaxi en camino / Viaje en curso</h3>
+            <p id="infoConductorActivo"></p>
+            <p id="estadoViajeTexto" style="font-weight:bold; color:#0D47A1; margin-top:8px;"></p>
+        </div>
+
+        <!-- Paso 4: Calificar al finalizar -->
+        <div id="panelResena" class="card" style="display:none;">
+            <h3>¡Llegaste a tu destino!</h3>
+            <label>Califica al conductor (1 a 5 estrellas):</label>
+            <select id="puntuacionConductor">
+                <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                <option value="4">⭐⭐⭐⭐ Muy bueno</option>
+                <option value="3">⭐⭐⭐ Regular</option>
+                <option value="2">⭐⭐ Malo</option>
+                <option value="1">⭐ Pésimo</option>
+            </select>
+            <textarea id="comentarioConductor" placeholder="Escribe un comentario sobre el viaje..."></textarea>
+            <button class="btn-azul" style="width:100%" onclick="enviarResena()">Enviar Comentario</button>
+        </div>
+    </div>
+
+    <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script src="js/cliente.js"></script>
+</body>
+</html>

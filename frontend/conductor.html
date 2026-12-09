@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>iDriver Mototaxi - Conductor</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">🛵 iDriver <span>Conductor</span></div>
+    <div>
+        <span id="infoConductor" style="margin-right:15px;"></span>
+        <button class="btn-amarillo" onclick="cerrarSesion()">Salir</button>
+    </div>
+</nav>
+
+<div class="app-container">
+    <div class="sidebar">
+        <h3>Solicitudes de Pasajeros</h3>
+        <div id="listaSolicitudes"></div>
+
+        <!-- Viaje Aceptado en Curso -->
+        <div id="panelViajeConductor" class="card" style="display:none; border-left-color:#0D47A1;">
+            <h3>Viaje Asignado</h3>
+            <p id="detallePasajero"></p>
+            <button class="btn-azul" style="width:100%; margin-top:10px;" onclick="cambiarEstado('en_curso')">Iniciar Viaje (Pasajero a bordo)</button>
+            <button class="btn-amarillo" style="width:100%; margin-top:8px;" onclick="cambiarEstado('finalizado')">Finalizar Viaje</button>
+        </div>
+
+        <!-- Calificar Pasajero -->
+        <div id="panelCalificarPasajero" class="card" style="display:none;">
+            <h3>Calificar al Pasajero</h3>
+            <select id="puntuacionPasajero">
+                <option value="5">⭐⭐⭐⭐⭐ Buen pasajero</option>
+                <option value="4">⭐⭐⭐⭐ Bueno</option>
+                <option value="3">⭐⭐⭐ Regular</option>
+                <option value="1">⭐ Problemático</option>
+            </select>
+            <textarea id="comentarioPasajero" placeholder="Comentario opcional..."></textarea>
+            <button class="btn-azul" style="width:100%" onclick="calificarPasajero()">Guardar Calificación</button>
+        </div>
+    </div>
+    <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script src="js/conductor.js"></script>
+</body>
+</html>
